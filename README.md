@@ -8,7 +8,7 @@ This package uses **React Compiler** and OxLint. For a version using **React SWC
 All prerequisites of Neutralino, Vite, React and Typescript apply. You should have Neutralinojs CLI installed.
 ### Setup with Neutralino CLI
 Create a new Neutralinojs project with this template with the following command:
-1. `neu create myapp --template Cloudwerk/neutralinojs-vite-react-compiler-ts`
+1. `neu create myapp --template Cloudwerk/neutralino-vite-react-compiler-ts`
 2. `cd myapp`
 3. Create a `.env` file with the content `VITE_GLOBAL_URL=http://localhost:3000/`
 ### Manual Setup (with Neutralino CLI)
