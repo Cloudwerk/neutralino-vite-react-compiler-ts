@@ -10,7 +10,6 @@ All prerequisites of Neutralino, Vite, React and Typescript apply. You should ha
 Create a new Neutralinojs project with this template with the following command:
 1. `neu create myapp --template Cloudwerk/neutralino-vite-react-compiler-ts`
 2. `cd myapp`
-3. Create a `.env` file with the content `VITE_GLOBAL_URL=http://localhost:3000/`
 ### Manual Setup (with Neutralino CLI)
 1. Clone this repository
 2. Adjust the `modes.window.title` and `cli.binaryName` to your desired Application Name inside the `neutralino.config.json` file
@@ -18,8 +17,8 @@ Create a new Neutralinojs project with this template with the following command:
 4. run `neu update`
 5. run `cd vite-src`
 6. Adjust the `name` property to your desired Application Name inside the `package.json` file
-7. Create a `.env` file with the content `VITE_GLOBAL_URL=http://localhost:3000/`
-8. run `npm install`
+7. run `npm install`
+8. run `cd ..` to get back to the repos root
 
 ## Known Issues
 None :)
@@ -31,6 +30,18 @@ Start the React development server and Neutralinojs app:
 ```bash
 neu run
 ```
+
+While the app is running, `neu run` temporarily changes the `__neutralino_globals.js` script in `vite-src/index.html`. Close the app window to stop it. If you interrupt the command instead, the change can stay behind, so revert it before you commit or build.
+
+The Neutralinojs client is initialized in `vite-src/src/main.tsx`, so you can use the native API right away:
+
+```ts
+import { os } from '@neutralinojs/lib'
+
+const documents = await os.getPath('documents')
+```
+
+Only the methods listed in `nativeAllowList` inside the `neutralino.config.json` file can be called.
 
 ## How to bundle the app
 
