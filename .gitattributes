@@ -1,0 +1,3 @@
+# Keep repository files out of GitHub's archives, which `neu create` downloads for new apps
+/.github export-ignore
+/.gitattributes export-ignore

@@ -1,34 +1,29 @@
-# React + TypeScript + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The React app that Neutralinojs shows in its window. See the [main README](../README.md) for setup, the native API and distribution.
 
 ## React Compiler
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+The compiler runs through Babel and is set up in `vite.config.ts`. It makes the dev server and the build a little slower. To leave a single component out, add the `'use no memo'` directive to it. The [React documentation](https://react.dev/learn/react-compiler) covers the details.
 
-Note: This will impact Vite dev & build performances.
+`@vitejs/plugin-react` also has a [native version of the compiler](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) that works without Babel. It is still experimental, so the template doesn't use it.
 
-## Expanding the Oxlint configuration
+## Type-aware linting
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Oxlint can use type information for additional rules, for example to find promises that nobody awaits. Install the add-on:
+
+```bash
+npm install -D oxlint-tsgolint
+```
+
+Then add this option to the existing `.oxlintrc.json`:
 
 ```json
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
   "options": {
     "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
   }
 }
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The [Oxlint rules reference](https://oxc.rs/docs/guide/usage/linter/rules) lists all rules.

@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in the template doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include error messages from the terminal or the developer tools.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. neu create myapp --template Cloudwerk/neutralino-vite-react-compiler-ts
+        2. cd myapp
+        3. neu run
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: The output of `neu version` and `node --version`, plus your OS version.
+      render: text
+    validations:
+      required: true
